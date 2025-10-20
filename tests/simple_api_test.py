@@ -23,11 +23,11 @@ def make_request(connection, method, endpoint, data=None):
         connection.request(method, endpoint, body=json_data, headers=headers)
     else:
         connection.request(method, endpoint, headers=headers)
-    
+
     response = connection.getresponse()
     print(f"Status: {response.status} {response.reason}")
     response_data = response.read().decode()
-    
+
     try:
         json_response = json.loads(response_data)
         print("Response JSON:")

@@ -15,7 +15,7 @@ class DeskManager:
     DAY_START_HOUR = 6
     NIGHT_START_HOUR = 18
     POWER_OFF_CHANCE = 0.03
-    
+
     def __init__(self, simulation_speed=60):
         self.desks = {}
         self.users = {}
@@ -84,7 +84,7 @@ class DeskManager:
                 return True
             logger.warning(f"Attempted to remove non-existent desk ID={desk_id}.")
             return False
-            
+
     def is_daytime(self):
         """Check if the current time is during the day."""
         simulated_time_h = (self.current_time_s % self.SECONDS_PER_DAY) / 3600
@@ -109,7 +109,7 @@ class DeskManager:
             return ActiveUser(desk)
         else:
             raise ValueError(f"Unknown behavior type: {user_type}")
-                            
+
     def _update_all_desks(self):
         """Continuously update each desk's position."""
         while not self.stop_event.is_set():

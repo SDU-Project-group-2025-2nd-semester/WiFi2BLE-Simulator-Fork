@@ -27,12 +27,12 @@ class SeatedUser(UserBehavior):
         super().__init__(desk)
         if preffered_position < desk.min_position or preffered_position > desk.max_position:
             preffered_position = desk.min_position
-            
+
         self.preffered_position = preffered_position
-    
+
     def simulate(self, time_delta_s):
         if self.desk.state["position_mm"] > self.preffered_position:
-            logger.info(f"SeatedUser adjusting desk {self.desk.desk_id} to seated position {self.preferred_position}.")
+            logger.info(f"SeatedUser adjusting desk {self.desk.desk_id} to seated position {self.preffered_position}.")
             self.desk.set_target_position(self.preffered_position)
 
 class StandingUser(UserBehavior):
@@ -46,7 +46,7 @@ class StandingUser(UserBehavior):
 
     def simulate(self, time_delta_s):
         if self.desk.state["position_mm"] < self.preffered_position:
-            logger.info(f"StandingUser adjusting desk {self.desk.desk_id} to standing position {self.preferred_position}.")
+            logger.info(f"StandingUser adjusting desk {self.desk.desk_id} to standing position {self.preffered_position}.")
             self.desk.set_target_position(self.preffered_position)
 
 class ActiveUser(UserBehavior):
@@ -57,7 +57,7 @@ class ActiveUser(UserBehavior):
         self.position_cycle_time_s = position_cycle_time_s
 
         if seated_position < desk.min_position or seated_position > desk.max_position:
-            seated_position = desk.min_position        
+            seated_position = desk.min_position
 
         self.seated_position = seated_position
 

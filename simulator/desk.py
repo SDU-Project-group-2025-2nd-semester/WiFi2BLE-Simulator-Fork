@@ -56,7 +56,7 @@ class Desk:
             logger.info(f"Desk target position set: ID={self.desk_id}, Requested={position_mm}, Accepted={self.target_position_mm}")
             if position_mm != self.state["position_mm"]:
                 self.usage["activationsCounter"] += 1
-                logger.info(f"Desk activated: ID={self.desk_id}, ActivationCounter={self.usage["activationsCounter"]}")
+                logger.info(f"Desk activated: ID={self.desk_id}, ActivationCounter={self.usage['activationsCounter']}")
 
     def _generate_error(self):
         """Generate an error during movement."""
@@ -70,10 +70,10 @@ class Desk:
             self.collision_occurred = True
 
             logger.error(f"Desk collision detected: ID={self.desk_id}, Time={self.clock_s}, Position={self.state['position_mm']}")
-    
+
     def update(self):
         """Update clock and position gradually toward target_position_mm within limits, increment sitStandCounter on crossing."""
-        """Must be called every 1s"""	
+        """Must be called every 1s"""
         with self.lock:
             self.clock_s += 1
 
