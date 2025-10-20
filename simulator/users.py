@@ -23,31 +23,31 @@ class UserBehavior:
 
 class SeatedUser(UserBehavior):
     """User who always keeps the desk in a seated position."""
-    def __init__(self, desk, preffered_position=0):
+    def __init__(self, desk, preferred_position=0):
         super().__init__(desk)
-        if preffered_position < desk.min_position or preffered_position > desk.max_position:
-            preffered_position = desk.min_position
+        if preferred_position < desk.min_position or preferred_position > desk.max_position:
+            preferred_position = desk.min_position
 
-        self.preffered_position = preffered_position
+        self.preferred_position = preferred_position
 
     def simulate(self, time_delta_s):
-        if self.desk.state["position_mm"] > self.preffered_position:
-            logger.info(f"SeatedUser adjusting desk {self.desk.desk_id} to seated position {self.preffered_position}.")
-            self.desk.set_target_position(self.preffered_position)
+        if self.desk.state["position_mm"] > self.preferred_position:
+            logger.info(f"SeatedUser adjusting desk {self.desk.desk_id} to seated position {self.preferred_position}.")
+            self.desk.set_target_position(self.preferred_position)
 
 class StandingUser(UserBehavior):
     """User who always keeps the desk in a standing position."""
-    def __init__(self, desk, preffered_position=0):
+    def __init__(self, desk, preferred_position=0):
         super().__init__(desk)
-        if preffered_position < desk.min_position or preffered_position > desk.max_position:
-            preffered_position = desk.max_position
+        if preferred_position < desk.min_position or preferred_position > desk.max_position:
+            preferred_position = desk.max_position
 
-        self.preffered_position = preffered_position
+        self.preferred_position = preferred_position
 
     def simulate(self, time_delta_s):
-        if self.desk.state["position_mm"] < self.preffered_position:
-            logger.info(f"StandingUser adjusting desk {self.desk.desk_id} to standing position {self.preffered_position}.")
-            self.desk.set_target_position(self.preffered_position)
+        if self.desk.state["position_mm"] < self.preferred_position:
+            logger.info(f"StandingUser adjusting desk {self.desk.desk_id} to standing position {self.preferred_position}.")
+            self.desk.set_target_position(self.preferred_position)
 
 class ActiveUser(UserBehavior):
     """User who moves between seated and standing positions a few times a day."""
