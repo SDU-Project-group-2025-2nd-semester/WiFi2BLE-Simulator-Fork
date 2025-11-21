@@ -27,7 +27,17 @@ def generate_desk_id():
 def generate_desk_name():
     return f"DESK {random.randint(1000, 9999)}"
 
-def run(server_class=HTTPServer, handler_class=SimpleRESTServer, port=8000, use_https=False, cert_file=None, key_file=None, desks=2, speed=60):
+def run(
+    server_class=HTTPServer,
+    handler_class=SimpleRESTServer,
+    host="0.0.0.0",
+    port=8000,
+    use_https=False,
+    cert_file=None,
+    key_file=None,
+    desks=2,
+    speed=60,
+):
     logger.info(f"Initializing DeskManager with simulation speed: {speed}")
     desk_manager = DeskManager(speed)
 
@@ -45,7 +55,7 @@ def run(server_class=HTTPServer, handler_class=SimpleRESTServer, port=8000, use_
     def handler(*args, **kwargs):
         handler_class(desk_manager, *args, **kwargs)
 
-    server_address = ("localhost", port)
+    server_address = (host, port)
     SimpleRESTServer.initialize_api_keys()
     httpd = server_class(server_address, handler)
 
@@ -81,6 +91,7 @@ def run(server_class=HTTPServer, handler_class=SimpleRESTServer, port=8000, use_
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Start a simple REST API server.")
+    parser.add_argument("--host", type=str, default="0.0.0.0", help="Host/IP to bind the server to (default: 0.0.0.0)")
     parser.add_argument("--port", type=int, default=8000, help="Port to run the server on (default: 8000)")
     parser.add_argument("--https", action="store_true", help="Enable HTTPS")
     parser.add_argument("--certfile", type=str, help="Path to the SSL certificate file")
@@ -94,6 +105,7 @@ if __name__ == "__main__":
     setup_logging(args.log_level)
 
     logger.info("Starting server with the following configuration:")
+    logger.info(f"Host: {args.host}")
     logger.info(f"Port: {args.port}")
     logger.info(f"HTTPS: {'Enabled' if args.https else 'Disabled'}")
     if args.https:
@@ -104,6 +116,7 @@ if __name__ == "__main__":
     logger.info(f"Logging level: {args.log_level}")
 
     run(
+        host=args.host,
         port=args.port,
         use_https=args.https,
         cert_file=args.certfile,
